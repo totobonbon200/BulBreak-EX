@@ -34,6 +34,9 @@ class Assets:
             clap_volume = self.clap_sound.get_volume() if self.clap_sound is not None else 128
             self.go_sound.set_volume(round(clap_volume * .85))
         root = Path(__file__).resolve().parents[1]
+        # 충돌과 무피격 탈출에 각각 사용자가 지정한 이미지를 표시한다.
+        self.tear_hit = load_image(str(root / 'resources/tear_hit.png'))
+        self.tear_clear = load_image(str(root / 'resources/tear_clear.png'))
         # 새 효과음은 플레이 이벤트에 맞춰 필요한 클립만 재생한다.
         audio = root / 'resources/audio'
         self.audio_effects = {
