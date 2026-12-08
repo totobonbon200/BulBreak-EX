@@ -54,3 +54,12 @@ class TearMaze:
             y = top - self.SPEED * (now - start)
             for offset, width in ((9, 3), (3, 6), (-3, 9), (-9, 6)):
                 draw_rectangle(x - width, y + offset, x + width, y + offset + 5, 48, 151, 255, filled=True)
+
+    def draw_result(self, assets, now):
+        # 폭발 제약의 확대 시간을 재사용하고 이미지 비율을 유지한다.
+        image = assets.tear_clear if self.won else assets.tear_hit
+        progress = min(1.0, (now - self.result_at) / ExplosionBattle.GROWTH_SECONDS)
+        size = 70 + 280 * (1 - (1 - progress) ** 2)
+        scale = size / max(image.w, image.h)
+        image.clip_composite_draw(0, 0, image.w, image.h, tau * progress, '',
+                                  300, 300, image.w * scale, image.h * scale)
