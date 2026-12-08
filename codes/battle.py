@@ -330,6 +330,16 @@ class BattleMode:
             self.visual_state = 'idle'
             self.player_animation = self.make_player_animation('idle', self.player_direction)
 
+    def update_combo(self, now):
+        # 결과 표시 동안 일반 전투 타이머를 소모하지 않는다.
+        self.rules.remaining = max(0.0, self.combo.deadline - now)
+        self.rules.last_update = now
+        self.combo.update(now)
+        if self.combo.won and self.successes == 0:
+            self.successes = 1
+            self.display_action('attack', 'right')
+        self.finish_combo(now)
+
     def update_explosion(self, now):
         self.rules.remaining = max(0.0, self.explosion.deadline - now)
         self.rules.last_update = now
