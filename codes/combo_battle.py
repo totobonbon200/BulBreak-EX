@@ -9,6 +9,7 @@ class ComboBattle:
     DANCE = (SDLK_RIGHT, SDLK_DOWN, SDLK_LEFT, SDLK_UP, SDLK_RIGHT)
     WIND = (SDLK_RIGHT, None, SDLK_DOWN, SDLK_RIGHT)
     RESULT_SECONDS = .8
+    CHORD_WINDOW = .08
 
     def __init__(self, now, wind):
         # 두 제약 모두 3초 동안 입력을 받는다.
@@ -17,6 +18,7 @@ class ComboBattle:
         self.deadline = now + 3
         self.index = 0
         self.result_at = None
+        self.chord_started = None  # 동시 입력이 두 키 이벤트로 나뉘는 짧은 간격을 허용한다.
         self.won = False
 
     def advance(self, now):
@@ -43,7 +45,8 @@ class ComboBattle:
 
     def update(self, now):
         # 제한시간을 넘기면 한 번만 실패 결과 시각을 기록한다.
-        if self.result_at is None and now >= self.deadline:
+        chord_expired = self.chord_started is not None and now - self.chord_started > self.CHORD_WINDOW
+        if self.result_at is None and (now >= self.deadline or chord_expired):
             self.result_at = now
 
     def finished(self, now):
