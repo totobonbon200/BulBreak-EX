@@ -265,6 +265,8 @@ class MazeMode:
         sheet, font = self.assets.maze_sheet, self.assets.font
         # 봄버맨은 폭발 판정으로 완료하므로 도착점도 일반 통로로 그린다.
         self.maze.draw(sheet, font, self.now, show_exit=self.bomber is None and not self.darkness)
+        if self.tear is not None and self.tear.result_at is None:
+            self.tear.draw_drops(self.now)
         if self.bomber is not None and self.player.is_playing:
             self.bomber.draw(self.maze, self.assets, self.now)
         # 게임오버 캐릭터는 공용 결과 연출에서 한 번만 그린다.
@@ -277,5 +279,7 @@ class MazeMode:
         paused = (self.bomber is not None or self.is_game_over
                   or getattr(framework, 'timer_paused', False) is True)
         draw_hud(self.assets, self.player.rules, self.now, self.completed, timer_paused=paused)
+        if self.tear is not None and self.tear.result_at is not None:
+            self.tear.draw_result(self.assets, self.now)
         if not self.is_game_over and self.demanding_exit is not None:
             self.demanding_exit.draw(self)
