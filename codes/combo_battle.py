@@ -36,3 +36,11 @@ class ComboBattle:
             self.advance(now)
         else:
             self.result_at = now
+
+    def update(self, now):
+        # 제한시간을 넘기면 한 번만 실패 결과 시각을 기록한다.
+        if self.result_at is None and now >= self.deadline:
+            self.result_at = now
+
+    def finished(self, now):
+        return self.result_at is not None and now >= self.result_at + self.RESULT_SECONDS
