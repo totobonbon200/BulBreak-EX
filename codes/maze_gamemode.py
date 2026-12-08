@@ -236,9 +236,12 @@ class MazeMode:
     def update_tears(self, now):
         if self.tear.result_at is None:
             self.tear.update(self.maze, self.player.position, now)
+            if self.tear.result_at is not None:
+                self.framework.constraint_damage = None  # 충돌한 판에는 돌파 점수를 주지 않는다.
+        showing = self.tear.result_at is not None
         if self.tear.finished(now):
             self.complete_maze()
-        return self.tear.result_at is not None
+        return showing
 
     def resolve_bomber(self, now):
         if self.bomber.in_blast(self.player.position):
