@@ -403,6 +403,15 @@ class BattleMode:
         if self.explosion is not None:
             self.explosion.draw_result(self.assets, self.now)  # 결과는 메뉴와 전투 이미지 위에 그린다.
 
+    def draw_combo(self):
+        # 성공 시 공격과 함께 적을 화면 오른쪽 위로 띄운다.
+        combo = self.combo
+        flight = self.now - combo.result_at if combo.wind and combo.won else 0
+        draw_frame(self.assets.enemy_sheet, 4, 4, self.enemy.animation.frame(self.now),
+                   350 + 380 * flight, 360 + 360 * flight, 150, 150)
+        self.draw_combo_player()
+        combo.draw_cues(self.assets.effect_sheet)
+
     def draw_standard_scene(self):
         draw_frame(self.assets.enemy_sheet, 4, 4, self.enemy.animation.frame(self.now),
                    350, 360, 150, 150)
