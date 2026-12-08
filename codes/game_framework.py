@@ -89,7 +89,9 @@ class GameFramework:
             name = 'tutorial_mode'
         if name == 'instrument_mode' or (name == 'maze_mode' and self.state not in self.TIMED_MODES):
             self.notice.reset()
-        if self.notice.begin(self.state, name, self.clock()):
+        # 지금 판에서 확정된 누적 돌파 수로 더블 제약의 등장 여부를 결정한다.
+        score = getattr(self.modes[self.state], 'score', 0)
+        if self.notice.begin(self.state, name, self.clock(), score):
             if self.notice.start_health is not None:
                 survived = self._constraint_health() >= self.notice.start_health
                 self.notice.success_streak = self.notice.success_streak + 1 if survived else 0
