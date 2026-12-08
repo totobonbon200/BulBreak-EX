@@ -340,6 +340,14 @@ class BattleMode:
             self.display_action('attack', 'right')
         self.finish_combo(now)
 
+    def finish_combo(self, now):
+        # 실패 결과를 모두 보여 준 뒤 체력과 점수에 반영한다.
+        if self.combo.finished(now):
+            if not self.combo.won:
+                self.framework.constraint_damage = None
+                self.rules.health -= 1
+            self.finish_if_cleared()
+
     def update_explosion(self, now):
         self.rules.remaining = max(0.0, self.explosion.deadline - now)
         self.rules.last_update = now
