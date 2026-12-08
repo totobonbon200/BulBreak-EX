@@ -167,7 +167,8 @@ class ConstraintMenu(AnimatedSelectionMenu):
                ('battle_mode', 'battle_explosion'),
                ('maze_mode', 'reverse'), ('battle_mode', 'reverse'),
                ('maze_mode', 'maze_shy_exit'), ('maze_mode', 'maze_demanding_exit'),
-               ('maze_mode', 'maze_tetris'), ('maze_mode', 'rest'), ('battle_mode', 'rest'))
+               ('maze_mode', 'maze_tetris'), ('maze_mode', 'rest'), ('battle_mode', 'rest'),
+               ('maze_mode', 'maze_tear'), ('battle_mode', 'battle_dance'), ('battle_mode', 'battle_wind'))
 
     def __init__(self, font, menu_image=None):
         super().__init__(font, '디버그모드', ['위·아래: 제약 선택 / 왼쪽: 플레이 / 오른쪽: 시작 화면'],
