@@ -57,6 +57,15 @@ class ConstraintNotice:
             return True
         return False
 
+    def choose_secondary(self, target, score):
+        # 호환 제약에 한해 기존 기본 규칙을 바꾸는 제약이 겹치지 않게 한다.
+        if not isinstance(score, int) or score < self.DOUBLE_AT or self.selected not in self.MIXABLE:
+            return None
+        pool = self.MIXABLE if self.selected in self.OVERLAYS else self.OVERLAYS
+        candidates = [key for key in self.OPTIONS[target] if key != self.selected and key in pool]
+        if candidates and random.random() < self.DOUBLE_CHANCE:
+            return random.choice(candidates)
+
     def finish(self, now):
         # 안내 완료 시 기존 제약을 다음 제약으로 교체한다.
         if self.pending is None or now - self.pending[1] < self.DURATION:
