@@ -50,7 +50,7 @@ class ConstraintNotice:
         if source == "battle_mode" and target == "maze_mode":
             self.enabled = True
         if self.enabled and source != target and {source, target} == set(self.OPTIONS):
-            # 안내를 시작할 때 진입 모드의 제약 하나만 미리 선택한다.
+            # 안내를 시작할 때 다음 플레이에 적용할 제약을 정한다.
             self.selected = random.choice(self.OPTIONS[target])
             self.secondary = self.choose_secondary(target, score)
             self.pending = (target, now)
@@ -58,11 +58,13 @@ class ConstraintNotice:
         return False
 
     def finish(self, now):
-        # 안내 완료 시 미리 선택한 단일 제약으로 교체한다.
+        # 안내 완료 시 기존 제약을 다음 제약으로 교체한다.
         if self.pending is None or now - self.pending[1] < self.DURATION:
             return None
         target = self.pending[0]
-        self.active = {self.selected}  # 이전 제약을 교체하여 한 개만 적용한다.
+        self.active = {self.selected}
+        if self.secondary is not None:
+            self.active.add(self.secondary)
         self.pending = None
         return target
 
