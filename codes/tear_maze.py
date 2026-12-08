@@ -44,3 +44,13 @@ class TearMaze:
     def resolve(self, now, won):
         if self.result_at is None:
             self.result_at, self.won = now, won
+
+    def finished(self, now):
+        return self.result_at is not None and now - self.result_at >= ExplosionBattle.RESULT_SECONDS
+
+    def draw_drops(self, now):
+        # 파란 눈물은 상단이 좁고 하단이 넓은 모양으로 그린다.
+        for x, top, start in self.drops:
+            y = top - self.SPEED * (now - start)
+            for offset, width in ((9, 3), (3, 6), (-3, 9), (-9, 6)):
+                draw_rectangle(x - width, y + offset, x + width, y + offset + 5, 48, 151, 255, filled=True)
