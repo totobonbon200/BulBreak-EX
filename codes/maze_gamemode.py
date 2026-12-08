@@ -8,6 +8,7 @@ from codes.maze_bomber import BomberRound, choose_spawn
 from codes.maze_darkness import draw_darkness, draw_exit_hint
 from codes.maze_exits import DemandingExit, ShyExit
 from codes.tetris_maze import TetrisMaze
+from codes.tear_maze import TearMaze
 from codes.clap_sound import play_effect, play_go_sound
 from codes.cross_maze import CrossMaze
 from codes.gameover import GameOverRules
@@ -65,6 +66,12 @@ class MazeMode:
         active = active if isinstance(active, set) else set()
         self.shy_exit = ShyExit() if 'maze_shy_exit' in active else None
         self.demanding_exit = None
+        # 눈물 미로는 일반 출구를 유지하고 벽만 비운다.
+        self.tear = TearMaze(now) if 'maze_tear' in active else None
+        if self.tear is not None:
+            maze = Maze(self.size, entrance)
+            maze.walls.clear()
+            return maze
         if 'maze_demanding_exit' in active:
             maze = CrossMaze()  # 출구가 코앞에!와 같은 중앙 배치에서 첫 방향을 고른다.
             self.demanding_exit = DemandingExit()
