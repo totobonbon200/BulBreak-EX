@@ -11,11 +11,11 @@ import random
 
 CAT_CONSTRAINT = 'cat'
 
-def draw_notice_title(font, title):
+def draw_notice_title(font, title, y=300):
     # 실제 글자 폭으로 400×400 플레이 영역의 가운데를 맞춘다.
     width = c_int()
     TTF_SizeUTF8(font.font, title.encode('utf-8'), byref(width), None)
-    info_text(font, 300 - width.value / 2, 300, title)
+    info_text(font, 300 - width.value / 2, y, title)
 
 
 class ConstraintNotice:
@@ -104,7 +104,9 @@ class ConstraintNotice:
         if self.pending is not None:
             panel(100, 100, 500, 500, dark=True, outline=False)
             draw_notice_title(font, self.title())
-            if assets is not None:
+            if self.secondary is not None:
+                draw_notice_title(font, self.title(self.secondary), 265)
+            elif assets is not None:
                 self.draw_new_constraint(assets)
 
     def draw_new_constraint(self, assets):
