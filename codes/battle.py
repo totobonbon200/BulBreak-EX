@@ -360,6 +360,8 @@ class BattleMode:
         self.finish_if_cleared()
 
     def player_position(self):
+        if self.combo is not None and self.combo.wind:
+            return 195, 165, 130  # 초풍 주인공은 일반 전투보다 왼쪽 아래에 배치한다.
         if self.building is None:
             return 240, 200, 130
         size = self.building.PLAYER_SIZE
@@ -384,7 +386,9 @@ class BattleMode:
         draw_frame(sheet, rows, columns, frame, x, y, size, size, rotation, flip)
 
     def draw(self):
-        if self.explosion is not None:
+        if self.combo is not None:
+            self.draw_combo()
+        elif self.explosion is not None:
             # 메뉴를 그리기 전에 과제와 타격 잔상을 모두 표시한다.
             self.explosion.draw(self.assets, self.now)
             self.draw_player(240, 200, 130)
