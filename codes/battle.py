@@ -286,6 +286,8 @@ class BattleMode:
         ready = self.rhythm.finished if self.rhythm is not None else self.successes >= self.CLEAR_ATTACKS
         if self.explosion is not None:
             ready = self.explosion.result_at is not None and not self.explosion.showing_result(self.now)
+        if self.combo is not None:
+            ready = self.combo.finished(self.now)
         if ready and not self.is_game_over and not self.cleared:
             self.cleared = True
             self.framework.award_constraint_score(self)  # 세션을 넘기기 전에 점수를 확정한다.
@@ -300,6 +302,9 @@ class BattleMode:
     def update(self, now):
         self.now = now
         if self.is_game_over or self.cleared:
+            return
+        if self.combo is not None:
+            self.update_combo(now)
             return
         if self.explosion is not None:
             # 폭발 제약에서는 시간 초과 자체가 한 차례의 결과 판정이 된다.
