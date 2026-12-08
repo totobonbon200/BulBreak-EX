@@ -140,6 +140,8 @@ class BattleMode:
     def handle_event(self, event):
         if event.type == SDL_KEYUP:
             self.held.discard(event.key)
+            if self.combo is not None:
+                self.combo.release((self.clock or get_time)(), self.held)
             return
         if event.type != SDL_KEYDOWN or event.key not in self.DIRECTIONS:
             return
@@ -156,6 +158,9 @@ class BattleMode:
                 self.framework.change_mode('start_mode')
             return
         if self.cleared:
+            return
+        if self.combo is not None:
+            self.combo.press((self.clock or get_time)(), event.key, self.held)
             return
         self.first_direction_pending = False
         if self.explosion is not None:
