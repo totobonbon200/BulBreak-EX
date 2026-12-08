@@ -60,6 +60,9 @@ class GuideMode(AnimatedSelectionMenu):
                          '출구는 세 번째 또는 네 번째 블록에 생깁니다.')),
         ('rest', ('끝까지 방향키를 누르지 않으면 체력을 1 회복합니다.',
                   '일반 미로는 두 판을 묶어 판정하며, 첫 방향키 입력에만 체력을 1 잃습니다.')),
+        ('maze_tear', ('벽 없는 미로에서 떨어지는 파란 눈물을 피해 출구로 가세요.',)),
+        ('battle_dance', ('3초 안에 → ↓ ← ↑ →를 차례로 누르세요.',)),
+        ('battle_wind', ('3초 안에 →를 눌렀다 떼고, ↓ 다음 ↓와 →를 동시에 누르세요.',)),
     )
 
     def __init__(self, font, title_font=None, menu_image=None):
