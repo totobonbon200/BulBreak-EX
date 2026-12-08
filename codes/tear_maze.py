@@ -8,3 +8,11 @@ from codes.explosion_battle import ExplosionBattle
 
 class TearMaze:
     INTERVAL, SPEED, RADIUS = .28, 450, 16
+
+    def __init__(self, now):
+        # 첫 눈물은 시작 직후 위쪽에 생성한다.
+        self.next_drop = now + self.INTERVAL
+        self.last_update = now
+        self.drops = []
+        self.result_at = None
+        self.won = False
