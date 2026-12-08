@@ -412,6 +412,16 @@ class BattleMode:
         self.draw_combo_player()
         combo.draw_cues(self.assets.effect_sheet)
 
+    def draw_combo_player(self):
+        x, y, size = self.player_position()
+        if self.combo.result_at is not None and not self.combo.won and not self.is_game_over:
+            # 실패하면 주인공 위치에 기존 파괴 이미지를 표시한다.
+            broken = getattr(self.assets, 'rest_images', {}).get('character_broken')
+            if broken is not None:
+                broken.draw(x, y, size, size * .6)
+                return
+        self.draw_player(x, y, size)
+
     def draw_standard_scene(self):
         draw_frame(self.assets.enemy_sheet, 4, 4, self.enemy.animation.frame(self.now),
                    350, 360, 150, 150)
