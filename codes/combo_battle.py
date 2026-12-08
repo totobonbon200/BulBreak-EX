@@ -7,3 +7,12 @@ class ComboBattle:
     DANCE = (SDLK_RIGHT, SDLK_DOWN, SDLK_LEFT, SDLK_UP, SDLK_RIGHT)
     WIND = (SDLK_RIGHT, None, SDLK_DOWN, SDLK_RIGHT)
     RESULT_SECONDS = .8
+
+    def __init__(self, now, wind):
+        # 두 제약 모두 3초 동안 입력을 받는다.
+        self.wind = wind
+        self.sequence = self.WIND if wind else self.DANCE
+        self.deadline = now + 3
+        self.index = 0
+        self.result_at = None
+        self.won = False
