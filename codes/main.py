@@ -115,15 +115,16 @@ def main():
     while framework.running:
         framework.update(get_time())
         events = get_events()
+        # 같은 묶음에 Esc와 창 닫기가 와도 닫기 요청을 놓치지 않는다.
+        if any(event.type == SDL_QUIT for event in events):
+            framework.change_mode('quit_mode')
+            break
         # 메뉴 이동으로 모드 입력이 중단되기 전에 Enter를 공통 처리한다.
         for event in events:
             if event.type == SDL_KEYDOWN and event.key in (SDLK_RETURN, SDLK_KP_ENTER):
                 fullscreen = SDL_GetWindowFlags(pico2d.window) & SDL_WINDOW_FULLSCREEN
                 SDL_SetWindowFullscreen(pico2d.window, 0 if fullscreen else SDL_WINDOW_FULLSCREEN_DESKTOP)
         for event in events:
-            if event.type == SDL_QUIT:
-                framework.change_mode('quit_mode')
-                break
             previous = framework.current_mode
             was_paused = framework.paused_at is not None
             framework.handle_event(event)
