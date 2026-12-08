@@ -23,10 +23,10 @@ class ConstraintNotice:
     # OSM은 디버그 메뉴에서만 선택하도록 일반 추첨에서 제외한다.
     OPTIONS = {'maze_mode': ('maze_cross', CAT_CONSTRAINT, 'maze_darkness', 'maze_bomber',
                              'scene_rotation', 'reverse', 'maze_shy_exit',
-                             'maze_demanding_exit', 'maze_tetris', 'rest'),
+                             'maze_demanding_exit', 'maze_tetris', 'rest', 'maze_tear'),
                'battle_mode': ('battle_placeholder', 'battle_rhythm', CAT_CONSTRAINT,
                                'battle_building', 'battle_hidden_enemy', 'scene_rotation',
-                               'battle_explosion', 'reverse', 'rest')}
+                               'battle_explosion', 'reverse', 'rest', 'battle_dance', 'battle_wind')}
 
     def __init__(self):
         # 첫 전투를 마친 뒤부터 안내하며 새 게임에서는 초기화한다.
@@ -69,6 +69,9 @@ class ConstraintNotice:
                 'maze_shy_exit': '가까이 가면 출구가 다른 통로로 한 번 이동',
                 'maze_demanding_exit': '중앙에서 방향키 판정 6회',
                 'maze_tetris': '제한시간의 절반 동안 블록 네 개 배치',
+                'maze_tear': '벽 없는 미로에서 파란 눈물을 피해 출구로 이동',
+                'battle_dance': '3초 안에 → ↓ ← ↑ →',
+                'battle_wind': '3초 안에 → · 방향키 떼기 · ↓ · ↓+→',
                 'rest': '방향키 없이 휴식 완료 시 체력 1 회복 · 첫 방향키 입력 시 1 감소',
                 'battle_placeholder': '추가 효과 없음',
                 'battle_building': '접촉 중 좌우 타격 · 위로 점프 또는 띄우기',
@@ -121,6 +124,9 @@ class ConstraintNotice:
                 'maze_shy_exit': '[미로] 부끄러운 출구',
                 'maze_demanding_exit': '[미로] 금쪽이 출구',
                 'maze_tetris': '[미로] 테트리스',
+                'maze_tear': '[미로] 엉엉슨한 상황',
+                'battle_dance': '[전투] 브레이크댄스',
+                'battle_wind': '[전투] 철권 67 [초풍마스터]',
                 'rest': '[미로/전투] 휴식(강제)',
                 'battle_building': '[전투] 건물부수기',
                 'battle_explosion': '[전투] 터질듯한 과제???',
