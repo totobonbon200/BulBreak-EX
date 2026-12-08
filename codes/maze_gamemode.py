@@ -199,6 +199,8 @@ class MazeMode:
     def update(self, now):
         self.now = now
         self.transitioned = False
+        if self.tear is not None and self.update_tears(now):
+            return
         if self.osm is not None:
             # 미로 타이머를 멈추고, 곡이 끝난 뒤 결과를 잠깐 보여 준다.
             self.osm.update(now)
@@ -230,6 +232,13 @@ class MazeMode:
         self.player.update(now)
         if self.bomber is not None and self.player.is_playing and now >= self.bomber.deadline:
             self.resolve_bomber(now)
+
+    def update_tears(self, now):
+        if self.tear.result_at is None:
+            self.tear.update(self.maze, self.player.position, now)
+        if self.tear.finished(now):
+            self.complete_maze()
+        return self.tear.result_at is not None
 
     def resolve_bomber(self, now):
         if self.bomber.in_blast(self.player.position):
