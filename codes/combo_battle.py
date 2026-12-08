@@ -41,6 +41,16 @@ class ComboBattle:
         else:
             self.result_at = now
 
+    def press_chord(self, now, key, held):
+        # 두 키의 누름 순서와 관계없이 함께 눌린 상태를 확인한다.
+        self.update(now)
+        if key not in (SDLK_DOWN, SDLK_RIGHT):
+            self.result_at = now
+        elif self.result_at is None and {SDLK_DOWN, SDLK_RIGHT} <= held:
+            self.advance(now)
+        elif key == SDLK_RIGHT and self.chord_started is None:
+            self.chord_started = now
+
     def update(self, now):
         # 제한시간을 넘기면 한 번만 실패 결과 시각을 기록한다.
         chord_expired = self.chord_started is not None and now - self.chord_started > self.CHORD_WINDOW
