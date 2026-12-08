@@ -1,5 +1,7 @@
 # 작업 전 ppt/AI_Planner.md와 ppt/Code_Plans.md를 확인한다.
 """브레이크댄스와 초풍마스터의 입력을 판정한다."""
+from math import pi
+from codes.animation import draw_frame
 from pico2d import SDLK_DOWN, SDLK_LEFT, SDLK_RIGHT, SDLK_UP
 
 
@@ -46,3 +48,11 @@ class ComboBattle:
 
     def finished(self, now):
         return self.result_at is not None and now >= self.result_at + self.RESULT_SECONDS
+
+    def draw_cues(self, sheet):
+        # 적 왼쪽에 효과 시트의 방향과 무입력 별을 입력 순서대로 표시한다.
+        arrows = {SDLK_LEFT: 0, SDLK_RIGHT: 1, SDLK_UP: 2, SDLK_DOWN: 3}
+        for i, key in enumerate(self.sequence):
+            diagonal = self.wind and i == 3
+            frame = (0, 0) if key is None else (1, arrows[SDLK_DOWN if diagonal else key])
+            draw_frame(sheet, 2, 4, frame, 160 + i * 28, 345, 27, 27, pi / 4 if diagonal else 0)
