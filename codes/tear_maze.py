@@ -24,3 +24,13 @@ class TearMaze:
             x, _ = maze.center((0, randrange(maze.size)))
             self.drops.append((x, top, self.next_drop))
             self.next_drop += self.INTERVAL
+
+    def update(self, maze, position, now):
+        self.spawn(maze, now)
+        px, py = maze.center(position)
+        for x, top, start in self.drops:
+            y = top - self.SPEED * (now - start)
+            previous_y = top - self.SPEED * max(0, self.last_update - start)
+            if abs(px - x) < self.RADIUS and y - self.RADIUS <= py <= previous_y + self.RADIUS:
+                self.resolve(now, False)
+        self.clear_fallen(maze, now)
