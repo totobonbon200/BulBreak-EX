@@ -26,3 +26,13 @@ class ComboBattle:
         # 오른쪽을 뗀 뒤 방향키가 하나도 눌리지 않은 상태를 확인한다.
         if self.wind and self.index == 1 and self.result_at is None and not held and now < self.deadline:
             self.advance(now)
+
+    def press(self, now, key, held):
+        if self.result_at is not None or now >= self.deadline:
+            return
+        chord = self.wind and self.index == 3
+        # 마지막 오른쪽 입력은 아래를 누른 상태에서만 성공한다.
+        if key == self.sequence[self.index] and (not chord or SDLK_DOWN in held):
+            self.advance(now)
+        else:
+            self.result_at = now
