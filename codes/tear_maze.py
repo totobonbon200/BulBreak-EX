@@ -34,3 +34,13 @@ class TearMaze:
             if abs(px - x) < self.RADIUS and y - self.RADIUS <= py <= previous_y + self.RADIUS:
                 self.resolve(now, False)
         self.clear_fallen(maze, now)
+
+    def clear_fallen(self, maze, now):
+        # 미로 아래를 완전히 벗어난 눈물은 다음 프레임에서 제거한다.
+        duration = (maze.DISPLAY_SIZE + self.RADIUS) / self.SPEED
+        self.drops = [drop for drop in self.drops if now - drop[2] <= duration]
+        self.last_update = now
+
+    def resolve(self, now, won):
+        if self.result_at is None:
+            self.result_at, self.won = now, won
