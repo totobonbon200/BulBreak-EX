@@ -20,6 +20,11 @@ def draw_notice_title(font, title):
 
 class ConstraintNotice:
     DURATION = 1.0
+    # 추가 효과 하나만 겹칠 수 있는 제약을 명시한다.
+    DOUBLE_AT, DOUBLE_CHANCE = 20, .5
+    OVERLAYS = {CAT_CONSTRAINT, 'reverse', 'scene_rotation'}
+    MIXABLE = OVERLAYS | {'maze_cross', 'maze_shy_exit', 'maze_demanding_exit',
+                         'maze_darkness', 'battle_placeholder', 'battle_hidden_enemy'}
     # OSM은 디버그 메뉴에서만 선택하도록 일반 추첨에서 제외한다.
     OPTIONS = {'maze_mode': ('maze_cross', CAT_CONSTRAINT, 'maze_darkness', 'maze_bomber',
                              'scene_rotation', 'reverse', 'maze_shy_exit',
@@ -32,8 +37,9 @@ class ConstraintNotice:
         # 첫 전투를 마친 뒤부터 안내하며 새 게임에서는 초기화한다.
         self.enabled = False
         self.pending = None
-        self.active = set()  # 현재 선택한 제약 하나만 보관한다.
+        self.active = set()  # 이번 플레이에 적용할 제약을 보관한다.
         self.selected = None
+        self.secondary = None
         self.start_health, self.success_streak = None, 0  # 직전 제약의 시작 체력과 연속 성공을 기록한다.
 
     def reset(self):
