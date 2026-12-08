@@ -132,7 +132,7 @@ class ConstraintNotice:
             draw_frame(assets.result_sheet, 2, 4, (1, min(self.success_streak + 1, 3)),
                        420 - 240 * elapsed / self.DURATION, 220, 112, 112, radians(angle))
 
-    def title(self):
+    def title(self, key=None):
         # 전환 안내와 디버그 메뉴가 같은 제약 이름을 표시한다.
         return {'maze_cross': '[미로] 출구가 코앞에!',
                 'maze_placeholder': '[미로] 기본',
@@ -152,4 +152,4 @@ class ConstraintNotice:
                 'scene_rotation': '[미로/전투] 세상이 미쳐 돌아가는구나',
                 'reverse': '[미로/전투] 리버스',
                 CAT_CONSTRAINT: '고양이다아아아아',
-                'battle_placeholder': '[전투] 기본', 'battle_rhythm': '[전투] 리듬 지옥'}.get(self.selected, '')
+                'battle_placeholder': '[전투] 기본', 'battle_rhythm': '[전투] 리듬 지옥'}.get(key or self.selected, '')
