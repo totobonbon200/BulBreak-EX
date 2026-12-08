@@ -16,3 +16,11 @@ class TearMaze:
         self.drops = []
         self.result_at = None
         self.won = False
+
+    def spawn(self, maze, now):
+        # 미로의 열 중심에서 생성하고 낙하 중 X좌표는 바꾸지 않는다.
+        top = maze.center((0, 0))[1] + maze.cell_size / 2
+        while self.next_drop <= now:
+            x, _ = maze.center((0, randrange(maze.size)))
+            self.drops.append((x, top, self.next_drop))
+            self.next_drop += self.INTERVAL
