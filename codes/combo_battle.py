@@ -16,3 +16,13 @@ class ComboBattle:
         self.index = 0
         self.result_at = None
         self.won = False
+
+    def advance(self, now):
+        self.index += 1
+        if self.index == len(self.sequence):
+            self.won, self.result_at = True, now
+
+    def release(self, now, held):
+        # 오른쪽을 뗀 뒤 방향키가 하나도 눌리지 않은 상태를 확인한다.
+        if self.wind and self.index == 1 and self.result_at is None and not held and now < self.deadline:
+            self.advance(now)
