@@ -31,6 +31,8 @@ class ComboBattle:
         if self.result_at is not None or now >= self.deadline:
             return
         chord = self.wind and self.index == 3
+        if chord and key == SDLK_DOWN:
+            return  # 마지막 조합을 위해 아래를 다시 누를 수 있다.
         # 마지막 오른쪽 입력은 아래를 누른 상태에서만 성공한다.
         if key == self.sequence[self.index] and (not chord or SDLK_DOWN in held):
             self.advance(now)
