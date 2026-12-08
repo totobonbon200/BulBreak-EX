@@ -108,6 +108,10 @@ class MazeMode:
         self.held.clear()
 
     def handle_event(self, event):
+        if self.tear is not None and self.tear.result_at is not None:
+            if event.type == SDL_KEYUP:
+                self.held.discard(event.key)
+            return  # 결과 연출 중에는 움직이지 않는다.
         if self.osm is not None:
             self.osm.handle_event(event)
             return
@@ -151,6 +155,9 @@ class MazeMode:
                 play_effect(self.assets, 'glass')
             if result == 'exit':
                 play_go_sound(self.assets)
+                if self.tear is not None:
+                    self.tear.resolve(self.now, True)
+                    return
                 if self.cross_enabled:
                     self.cross_count += 1
                     if self.cross_count < 6:
