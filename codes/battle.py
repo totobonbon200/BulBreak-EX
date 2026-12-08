@@ -8,6 +8,7 @@ from transitions import Machine
 from codes.animation import Animation, draw_frame
 from codes.building_battle import BuildingBattle
 from codes.clap_sound import play_effect, play_go_sound
+from codes.combo_battle import ComboBattle
 from codes.enemy import Enemy
 from codes.explosion_battle import ExplosionBattle
 from codes.rhythm import Rhythm
@@ -27,6 +28,7 @@ class BattleMode:
 
     def __init__(self, assets):
         self.assets = assets
+        self.combo = None
         self.held = set()
         self.countdown = None
         self.explosion = None
@@ -53,6 +55,9 @@ class BattleMode:
         active = getattr(getattr(self.framework, 'notice', None), 'active', set())
         self.player_rotation = math.pi if isinstance(active, set) and 'reverse' in active else 0.0
         self.hidden_enemy = isinstance(active, set) and 'battle_hidden_enemy' in active
+        # 연속 입력 제약은 일반 공격 대신 전용 판정을 사용한다.
+        self.combo = (ComboBattle(self.now, 'battle_wind' in active)
+                      if isinstance(active, set) and active & {'battle_dance', 'battle_wind'} else None)
         self.countdown = RhythmCountdown(self.now) if isinstance(active, set) and 'battle_rhythm' in active else None
         self.rhythm = Rhythm(self.countdown.end) if self.countdown is not None else None
         self.building = (BuildingBattle(self.now)
@@ -67,6 +72,8 @@ class BattleMode:
             self.CLEAR_ATTACKS = self.building.floors * self.building.HITS_PER_FLOOR
         if self.explosion is not None:
             self.CLEAR_ATTACKS = self.explosion.TARGET
+        if self.combo is not None:
+            self.CLEAR_ATTACKS = 1
         self.successes = 0
         self.next_attack_direction = 'left'
         self.first_direction_pending = True  # 눈치백단에서도 첫 입력 전에는 화살표를 보여 준다.
